@@ -18,4 +18,6 @@ Estado: publicado en Vercel el 8 de diciembre de 2026.
 
 ## Rollback
 
-Vercel → Deployments → versión anterior → Instant Rollback. Fecha del ensayo, commit y duración:
+Vercel → Instant Rollback → versión anterior.
+
+Ensayo del 8 de diciembre de 2026: de `40f2d3d` a `796bc81`. El cambio de dominio tardó menos de un minuto y `verificar.ts` devolvió `lista: true` durante el rollback. Después se deshizo con «Manage → Confirm» y producción volvió a `40f2d3d`. Mientras hay un rollback activo, Vercel no promueve despliegues nuevos.

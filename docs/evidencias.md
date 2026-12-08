@@ -224,7 +224,7 @@ Requisito: HTTPS, variable por entorno, prueba de humo y rollback
 Archivo y símbolo: `scripts/comprobarPublicacion.ts`, `verificar.ts`; `docs/despliegue.md`
 Prueba o captura: https://nexo-central-heroes.vercel.app; `verificar.ts` devuelve `lista: true` y 4 pruebas E2E pasan contra producción
 Qué aprendí: La variable `NEXT_PUBLIC_` se fija al construir.
-Pendiente: Probar inicio de sesión y guardado en producción; ensayar rollback.
+Pendiente: Probar inicio de sesión y guardado en producción. Rollback ensayado (ver `docs/despliegue.md`).
 
 ## Módulo 6 · Profesionalización frontend
 
