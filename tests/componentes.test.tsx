@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe("EstadoCatalogo", () => {
   it("anuncia la carga", () => {
     render(<EstadoCatalogo {...base} estado="cargando" />);
-    expect(screen.getByRole("status").textContent).toContain("Cargando");
+    expect(screen.getByRole("status").textContent).toContain("Buscando héroes");
   });
 
   it("muestra el error y permite reintentar", () => {
