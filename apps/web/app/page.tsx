@@ -1,29 +1,51 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Pendiente } from "../components/Pendiente";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
+import { cargarCatalogo } from "../lib/datos";
 
-// Campaña: portada y misiones. Es un componente de servidor.
-export default function Campana() {
+export const dynamic = "force-dynamic";
+
+// Campaña: componente de servidor con las misiones publicadas
+export default async function Campana() {
+  const { misiones } = await cargarCatalogo();
   return (
     <main className="pagina">
-      <section aria-labelledby="titulo-portada">
-        <p className="kicker">Ciudad Nexo / Sector 07</p>
-        <h1 id="titulo-portada">Forma tu escuadrón. Protege la ciudad.</h1>
-        <Pendiente pasos={[16, 25, 33]} titulo="Portada">
-          Agrega la imagen de Ciudad Nexo con next/image (prioridad y tamaños declarados), el texto
-          de presentación y un botón con la clase boton-primario hacia la primera misión.
-        </Pendiente>
+      <section aria-labelledby="titulo-portada" className="portada">
+        <Image
+          src="https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/ciudad-misiones.png"
+          alt="Vista de Ciudad Nexo"
+          fill
+          priority
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          className="portada-imagen"
+        />
+        <div className="portada-texto">
+          <p className="kicker">Ciudad Nexo / Sector 07</p>
+          <h1 id="titulo-portada">Forma tu escuadrón. Protege la ciudad.</h1>
+          <p>Recluta de dos a cuatro héroes, cumple los requisitos y guarda tu operación.</p>
+          <Link href={`/formacion/${misiones[0]?.id ?? 1}`} className="boton-primario">
+            Empezar misión
+          </Link>
+        </div>
       </section>
-
       <section aria-labelledby="titulo-misiones">
         <h2 id="titulo-misiones">Misiones</h2>
-        <Pendiente pasos={[16, 7, 5]} titulo="Tarjetas de misión">
-          Carga las misiones en el servidor con cargarCatalogoServidor(API_NEXO) (paso 16) y muestra
-          una tarjeta por misión: nombre, presupuesto, objetivo y roles requeridos (pasos 5 y 7).
-          Cada tarjeta enlaza a /formacion/[id]. Agrega app/loading.tsx y app/error.tsx con reintento.
-        </Pendiente>
-        <p>
-          Mientras tanto puedes navegar a la <Link href="/formacion/1">formación de la misión 1</Link>.
-        </p>
+        <div className="rejilla">
+          {misiones.map((mision) => {
+            const { nombre, presupuesto } = etiquetaMision(mision);
+            return (
+              <article key={mision.id} className="superficie">
+                <p className="kicker">{mision.riesgo ?? "Misión nueva"}</p>
+                <h3>{nombre}</h3>
+                <p>
+                  Presupuesto {presupuesto} · Potencia {mision.objetivo}
+                </p>
+                <p>Roles: {mision.rolesRequeridos.join(", ")}</p>
+                <Link href={`/formacion/${mision.id}`}>Formar equipo para esta misión</Link>
+              </article>
+            );
+          })}
+        </div>
       </section>
     </main>
   );

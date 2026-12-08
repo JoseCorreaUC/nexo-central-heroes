@@ -1,19 +1,34 @@
-import type { Heroe } from "../../../packages/dominio/tipos";
-import { Pendiente } from "./Pendiente";
+"use client";
 
-type Props = {
-  heroe: Heroe;
-  seleccionada?: boolean;
-};
+import { useEquipo } from "../context/equipo";
+import type { Heroe } from "../lib/tipos";
+import { EnlaceHeroe } from "./EnlaceHeroe";
+import { Retrato } from "./Retrato";
+import styles from "./TarjetaHeroe.module.css";
 
-// Tarjeta de un héroe del catálogo. Recibe los datos por props; no hace peticiones.
-export function TarjetaHeroe({ heroe }: Props) {
+export function TarjetaHeroe({ heroe }: { heroe: Heroe }) {
+  const { ids, despachar } = useEquipo();
+  const seleccionada = ids.includes(heroe.id);
   return (
-    <Pendiente pasos={[2, 15, 36]} titulo={`Tarjeta de ${heroe.nombre}`}>
-      Lleva aquí tu TarjetaHeroe del laboratorio (paso 2): retrato del atlas, rol, coste,
-      estadísticas y botón Reclutar que despacha {"{ tipo: \"añadir\", id }"} al EquipoContext.
-      El nombre enlaza al expediente con EnlaceHeroe (paso 15). Los estilos van en
-      TarjetaHeroe.module.css (paso 36).
-    </Pendiente>
+    <article className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
+      <Retrato heroe={heroe} />
+      <div className={styles.cuerpo}>
+        <span className={styles.rol}>{heroe.rol}</span>
+        <h3 className={styles.nombre}>
+          <EnlaceHeroe heroe={heroe} />
+        </h3>
+        <p>
+          {heroe.coste} créditos · F {heroe.fuerza} · I {heroe.inteligencia} · V {heroe.velocidad}
+        </p>
+        <button
+          type="button"
+          className="boton-primario"
+          disabled={!seleccionada && ids.length >= 4}
+          onClick={() => despachar({ tipo: seleccionada ? "retirar" : "añadir", id: heroe.id })}
+        >
+          {seleccionada ? "Retirar" : "Reclutar"}
+        </button>
+      </div>
+    </article>
   );
 }

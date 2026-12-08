@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 export function rutaHeroe(id: number): string {
@@ -5,6 +6,7 @@ export function rutaHeroe(id: number): string {
   return `/heroes/${id}`;
 }
 
+// Link navega sin recargar: así se conserva la sesión que está en memoria
 export function EnlaceHeroe({ heroe }: { heroe: { id: number; nombre: string } }) {
-  return <a href={rutaHeroe(heroe.id)}>{heroe.nombre}</a>;
+  return <Link href={rutaHeroe(heroe.id)}>{heroe.nombre}</Link>;
 }
