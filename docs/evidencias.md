@@ -104,7 +104,7 @@ Requisito: lint, formato, alias, scripts, variables y PR revisado
 Archivo y símbolo: `eslint.config.js`, `.prettierrc.json`, `.env.example`, `apps/web/tsconfig.json` (`@/*`)
 Prueba o captura: CI en verde
 Qué aprendí: Cada script falla con código distinto de cero y eso bloquea CI.
-Pendiente: Revisar el PR abierto en GitHub.
+Pendiente: Revisar y fusionar el [PR 1](https://github.com/JoseCorreaUC/nexo-central-heroes/pull/1).
 
 ## Módulo 3 · Testing frontend
 
@@ -214,9 +214,9 @@ Pendiente: Completar mi revisión humana en `docs/ia.md`.
 
 Requisito: pipeline, un fallo que bloquee y una ejecución verde
 Archivo y símbolo: `.github/workflows/ci.yml`
-Prueba o captura: GitHub Actions
+Prueba o captura: [ejecución roja](https://github.com/JoseCorreaUC/nexo-central-heroes/actions/runs/48162970875) y [verde](https://github.com/JoseCorreaUC/nexo-central-heroes/actions/runs/48163133369) del [PR 1](https://github.com/JoseCorreaUC/nexo-central-heroes/pull/1)
 Qué aprendí: Si un paso falla, los siguientes no se ejecutan.
-Pendiente: Enlazar ejecución roja y verde; vincular el deploy.
+Pendiente: Vincular el deploy.
 
 ## Módulo 6 · Despliegue en producción
 
