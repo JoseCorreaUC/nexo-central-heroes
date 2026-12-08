@@ -1,0 +1,15 @@
+dist
+node_modules
+apps
+labs/signals
+plantillas
+tests/e2e
+playwright.config.ts
+package-lock.json
+tsconfig.json
+*.md
+*.css
+*.html
+*.yml
+playwright-report
+test-results
