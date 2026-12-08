@@ -1,10 +1,9 @@
 export function luminancia(hex: string): number {
-  const coincide = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex);
-  if (!coincide) throw new Error(`Color hexadecimal inválido: ${hex}`);
-  const completo = coincide[1].length === 3 ? coincide[1].replace(/./g, "$&$&") : coincide[1];
+  // Solo se admite la forma larga #rrggbb
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Color hexadecimal inválido: ${hex}`);
   // Cada canal se pasa de sRGB a lineal antes de ponderarlo (definición WCAG)
-  const [r, g, b] = [0, 2, 4].map((i) => {
-    const canal = parseInt(completo.slice(i, i + 2), 16) / 255;
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const canal = parseInt(hex.slice(i, i + 2), 16) / 255;
     return canal <= 0.04045 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
