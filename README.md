@@ -1,62 +1,61 @@
-# NEXO · Taller guiado
+# NEXO · Central de héroes
 
-Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend Next.js y consumes la API docente. La docente proporciona el backend, la autenticación del servidor y la base de datos; no debes implementarlos. Consulta /guias/nexo-api-estudiante.md para usar la API v2.
+Reto 4 (Sprint 3) de Frontend, Universidad de Caldas. Aplicación para explorar héroes, formar equipos, asignarlos a misiones y guardar operaciones por usuario con la API docente.
 
-## Inicio
+**Producción:** pendiente de publicar en Vercel.
 
-Usa Node 22.12 o superior. Abre esta carpeta en VS Code y ejecuta en su terminal:
+## Instalación
+
+Node 22.12 o superior.
 
 ```sh
-npm install
-npm run dev
+npm ci                         # raíz: laboratorio, dominio y pruebas
+npm ci --prefix apps/web       # aplicación Next.js
+npm ci --prefix labs/signals   # laboratorio de signals
 ```
 
-Abre la URL que indica Vite. Debes ver 18 héroes o un error con reintento. Guarda package-lock.json y usa npm ci en las siguientes instalaciones.
+Copia `apps/web/.env.example` a `apps/web/.env.local` y ejecuta:
 
-## Cada paso
-
-1. Completa el archivo en la guía.
-2. Ejecuta sus pruebas cuando estén disponibles.
-3. Crea o reemplaza el archivo en la ruta indicada, sin borrar tu trabajo previo.
-4. Importa el módulo donde se indica y comprueba el cambio visible.
-5. Ejecuta npm run typecheck y npm run build.
-
-Las pruebas del navegador cubren casos de funciones, no sustituyen TypeScript, integración, seguridad ni revisión docente. Los pasos locales requieren pruebas en tu proyecto.
-
-## Estructura final
-
-```text
-nexo-taller/
-  labs/vite/          Laboratorio inicial, ya ejecutable
-  packages/dominio/  Tipos y funciones compartidas
-  plantillas/web/    Esqueleto de apps/web: se copia en el paso 15
-  apps/web/          Crear con Next.js en el paso 15
-  labs/signals/      Crear en el paso 23
-  wasm/              Crear en el paso 24
-  packages/estilos/  Sistema de tokens, pasos 30 a 36
-  tests/             Añadir durante el taller
-  docs/              Evidencias y decisiones
+```sh
+npm run dev --prefix apps/web      # aplicación en http://localhost:3000
+npm run dev                        # laboratorio Vite
+npm run dev --prefix labs/signals  # laboratorio de signals
 ```
 
-No crees apps/web ni labs/signals con plantillas antes de ejecutar sus generadores. Después copia los archivos del paso. Los ZIP de avance incluyen un archivo actual y ejercicios aprobados; no sustituyen el repositorio local ni respaldan modificaciones hechas en VS Code.
+## Comprobaciones
 
-## API v1 y v2
+```sh
+npm run lint && npm run typecheck && npm test && npm run build
+npm run lint --prefix apps/web && npm run build --prefix apps/web
+npx playwright test            # con la app corriendo
+```
 
-El laboratorio Vite (pasos 1 a 14) usa el catálogo v1, de solo lectura, con VITE_API_URL en .env. La app Next.js (paso 15 en adelante) usa la v2, con sesión, equipos, asignaciones y GraphQL, configurada con NEXT_PUBLIC_NEXO_API en apps/web/.env.local. Los héroes son los mismos en las dos.
+La prueba `recorrido.spec.ts` necesita `NEXO_ALIAS` y `NEXO_CLAVE` de una cuenta propia, escritas solo en la terminal. Sin ellas se omite. Para usar el Chrome instalado: `PW_CHANNEL=chrome`.
 
-## Cuenta coordinadora
+## Configuración de prueba
 
-Registra dos cuentas propias. Escribe a la docente desde tu correo institucional con el asunto «NEXO · cuenta coordinadora» y solo el alias de la segunda; nunca la clave. Detalle en /guias/nexo-api-estudiante.md.
+Registra tu propia cuenta desde `/ingresar` (opción «Crear cuenta»). No se publican credenciales. La cuenta coordinadora la habilita la docente.
 
-## Antes de entregar
+## Estructura
 
-- Publica apps/web en Vercel: /guias/nexo-publicar-estudiante.md
-- Ejecuta la prueba de recorrido (playwright.config.ts y tests/e2e/recorrido.spec.ts): /guias/nexo-prueba-recorrido.md
-- Revisa docs/evidencias-ejemplo.md antes de completar docs/evidencias.md.
-- Practica con el simulacro de sustentación de la página del reto.
+| Carpeta | Contenido |
+| --- | --- |
+| `apps/web` | Aplicación Next.js (App Router) |
+| `labs/vite` | Laboratorio React + Vite (API v1) |
+| `labs/signals` | Comparación signals / useState |
+| `packages/dominio` | Reglas y tipos compartidos |
+| `packages/estilos` | Tokens de diseño |
+| `wasm` | Media de potencia en WebAssembly |
+| `tests`, `scripts`, `docs` | Pruebas, utilidades y documentación |
 
-## Recursos
+## Documentación
 
-Catálogo y arte original: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1/catalogo
-Uso educativo en el reto NEXO.
-Guía: https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo#taller
+- [Matriz de 29 evidencias](docs/evidencias.md)
+- [Decisiones técnicas y backlog](docs/decisiones.md)
+- [Instalación y gestores](docs/instalacion.md)
+- [Uso de IA](docs/ia.md)
+- [Despliegue y rollback](docs/despliegue.md)
+
+## Recursos y licencia
+
+El arte de los héroes, la imagen de Ciudad Nexo y la API son de la docente y se usan solo con fines educativos en este reto.
