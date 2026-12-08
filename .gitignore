@@ -3,3 +3,9 @@ dist
 .next
 .env*
 !.env.example
+.claude
+playwright-report
+test-results
+.vercel
+AGENTS.md
+CLAUDE.md
