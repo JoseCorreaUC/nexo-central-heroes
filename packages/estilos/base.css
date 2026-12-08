@@ -48,7 +48,7 @@ h2 {
   display: inline-block;
   border: 0;
   border-radius: var(--radio-md);
-  padding: var(--espacio-3) var(--espacio-5);
+  padding: var(--espacio-4) var(--espacio-5);
   background: var(--color-acento);
   color: var(--color-sobre-acento);
   font: inherit;
@@ -72,9 +72,8 @@ h2 {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
