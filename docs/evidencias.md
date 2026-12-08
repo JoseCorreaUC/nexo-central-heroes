@@ -216,15 +216,15 @@ Requisito: pipeline, un fallo que bloquee y una ejecución verde
 Archivo y símbolo: `.github/workflows/ci.yml`
 Prueba o captura: [ejecución roja](https://github.com/JoseCorreaUC/nexo-central-heroes/actions/runs/48162970875) y [verde](https://github.com/JoseCorreaUC/nexo-central-heroes/actions/runs/48163133369) del [PR 1](https://github.com/JoseCorreaUC/nexo-central-heroes/pull/1)
 Qué aprendí: Si un paso falla, los siguientes no se ejecutan.
-Pendiente: Vincular el deploy.
+Pendiente: Hacer que el despliegue dependa de los checks (Vercel despliega cada push a main).
 
 ## Módulo 6 · Despliegue en producción
 
 Requisito: HTTPS, variable por entorno, prueba de humo y rollback
 Archivo y símbolo: `scripts/comprobarPublicacion.ts`, `verificar.ts`; `docs/despliegue.md`
-Prueba o captura: Contra local: `lista: true`
+Prueba o captura: https://nexo-central-heroes.vercel.app; `verificar.ts` devuelve `lista: true` y 4 pruebas E2E pasan contra producción
 Qué aprendí: La variable `NEXT_PUBLIC_` se fija al construir.
-Pendiente: Publicar en Vercel y ensayar rollback.
+Pendiente: Probar inicio de sesión y guardado en producción; ensayar rollback.
 
 ## Módulo 6 · Profesionalización frontend
 
