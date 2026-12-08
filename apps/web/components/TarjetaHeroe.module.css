@@ -17,23 +17,25 @@
 }
 
 .seleccionada {
+  background: var(--color-superficie-activa);
   border-color: var(--color-acento);
 }
 
 .cuerpo {
-  padding: var(--espacio-4);
+  padding: var(--espacio-5);
 }
 
 .rol {
   font-size: var(--texto-xs);
   letter-spacing: var(--interletra-etiqueta);
   text-transform: uppercase;
-  color: var(--color-acento);
+  color: var(--color-texto-suave);
 }
 
 .nombre {
   font-family: var(--fuente-titulo);
   font-size: var(--texto-lg);
+  margin: var(--espacio-1) 0 var(--espacio-4);
 }
 
 @media (prefers-reduced-motion: reduce) {
