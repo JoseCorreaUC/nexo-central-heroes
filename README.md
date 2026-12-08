@@ -2,7 +2,7 @@
 
 Reto 4 (Sprint 3) de Frontend, Universidad de Caldas. Aplicación para explorar héroes, formar equipos, asignarlos a misiones y guardar operaciones por usuario con la API docente.
 
-**Producción:** pendiente de publicar en Vercel.
+**Producción:** https://nexo-central-heroes.vercel.app
 
 ## Instalación
 
