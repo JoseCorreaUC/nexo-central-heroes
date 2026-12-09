@@ -4,6 +4,8 @@ Reto 4 (Sprint 3) de Frontend, Universidad de Caldas. Aplicación para explorar 
 
 **Producción:** https://nexo-central-heroes.vercel.app
 
+**Commit de entrega:** ver el último de `main` en [GitHub](https://github.com/JoseCorreaUC/nexo-central-heroes/commits/main).
+
 ## Instalación
 
 Node 22.12 o superior.
