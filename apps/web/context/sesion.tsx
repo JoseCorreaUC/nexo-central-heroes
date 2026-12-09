@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { estadoDe, explicar } from "../lib/errores";
 import type { Sesion } from "../lib/tipos";
 
@@ -34,11 +34,11 @@ export function SesionProveedor({ children }: { children: ReactNode }) {
     return texto;
   }, []);
 
-  const valor = useMemo(
-    () => ({ sesion, aviso, guardarSesion, limpiarSesion, tratarError }),
-    [sesion, aviso, guardarSesion, limpiarSesion, tratarError],
+  return (
+    <SesionContext.Provider value={{ sesion, aviso, guardarSesion, limpiarSesion, tratarError }}>
+      {children}
+    </SesionContext.Provider>
   );
-  return <SesionContext.Provider value={valor}>{children}</SesionContext.Provider>;
 }
 
 export function useSesion() {

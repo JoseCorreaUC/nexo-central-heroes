@@ -73,3 +73,20 @@ describe("reglas de misión y entrega", () => {
     expect(revisarEntrega([...todas, todas[18]]).faltantes).toEqual([19]);
   });
 });
+
+describe("petición cancelada", () => {
+  it("cargarJSON rechaza con AbortError cuando se aborta la señal", async () => {
+    const { cargarJSON } = await import("../packages/dominio/cargar");
+    // fetch simulado que respeta la señal, como el real
+    vi.stubGlobal(
+      "fetch",
+      (_url: string, { signal }: { signal: AbortSignal }) =>
+        new Promise((_ok, fallo) => signal.addEventListener("abort", () => fallo(signal.reason))),
+    );
+    const controlador = new AbortController();
+    const pendiente = cargarJSON("/lento", controlador.signal);
+    controlador.abort(new DOMException("cancelada", "AbortError"));
+    await expect(pendiente).rejects.toMatchObject({ name: "AbortError" });
+    vi.unstubAllGlobals();
+  });
+});
