@@ -55,6 +55,7 @@ Registra tu propia cuenta desde `/ingresar` (opción «Crear cuenta»). No se pu
 - [Instalación y gestores](docs/instalacion.md)
 - [Uso de IA](docs/ia.md)
 - [Despliegue y rollback](docs/despliegue.md)
+- [Guía de sustentación](docs/sustentacion.md)
 
 ## Recursos y licencia
 
